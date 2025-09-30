@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Code Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>🚀 AI Code Analyzer</h1>
+    <p>Upload your Python file and get instant analysis.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+      <input type="file" name="file" required>
+      <button type="submit">Analyze</button>
+    </form>
+
+    {% if report %}
+      <div class="report">
+        <h2>📊 Analysis Report</h2>
+        <ul>
+          <li><b>Total Lines:</b> {{ report.lines }}</li>
+          <li><b>Functions:</b> {{ report.functions }}</li>
+          <li><b>Classes:</b> {{ report.classes }}</li>
+          <li><b>Imports:</b> {{ report.imports }}</li>
+        </ul>
+
+        <h3>💡 AI Suggestions</h3>
+        <ul>
+          {% for s in report.suggestions %}
+            <li>{{ s }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
